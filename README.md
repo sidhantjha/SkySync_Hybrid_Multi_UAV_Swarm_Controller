@@ -113,7 +113,7 @@ CONSENSUS → LATCH → MPC_ESCAPE → UNLATCH → CONSENSUS
 
 ## Paper
 
-📄 **[Toward Real-World Swarm Deployment: A Hybrid APF-ADMM-MPC Control Architecture for Path Planning in Multi-UAV Systems](Toward_Real_World_Swarm_Deployment__A_Hybrid_APF_ADMM_MPC_Control_Architecture_for_Path_Planning_in_Multi_UAV_Systems (1).pdf)**  
+**[Toward Real-World Swarm Deployment: A Hybrid APF-ADMM-MPC Control Architecture for Path Planning in Multi-UAV Systems](Toward_Real_World_Swarm_Deployment__A_Hybrid_APF_ADMM_MPC_Control_Architecture_for_Path_Planning_in_Multi_UAV_Systems%20(1).pdf)**  
 AIAA Region III Student Conference, University of Michigan, 2025
 
 ---
