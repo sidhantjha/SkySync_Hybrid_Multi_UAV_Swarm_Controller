@@ -1,0 +1,204 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/samples/contests/tower_of_hanoi/protos/YoubotFlag.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/bitcraze/crazyflie/protos/Crazyflie.proto"
+
+WorldInfo {
+  basicTimeStep 20
+  contactProperties [
+    ContactProperties {
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.1256637345443379 0.2958574629448308 0.9469302970336403 1.280623275491483
+  position -63.52308285742733 -163.3540644519021 90.0407035105712
+  follow "CF1"
+}
+TexturedBackground {
+  texture "noon_cloudy_mountains"
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 0.241233 -3.64999 0.11
+  floorSize 25 500
+  floorAppearance Parquetry {
+    type "light strip"
+  }
+  wallThickness -0.04
+  wallHeight -1
+}
+YoubotFlag {
+  translation -0.32 248.49 1.98
+  rotation 0 0 1 -1.5707953071795862
+}
+DEF ROBOT1 Solid {
+  children [
+    Solid {
+      translation 0 0 2.8924276601970016
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+            }
+          }
+          geometry Cylinder {
+            height 10
+            radius 0.5
+          }
+        }
+      ]
+      physics Physics {
+      }
+    }
+  ]
+  name "OBS1"
+}
+DEF ROBOT2 Solid {
+  translation 0 -14.44 0
+  children [
+    Solid {
+      translation 0 0 2.8924276601970016
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+            }
+          }
+          geometry Cylinder {
+            height 10
+            radius 0.5
+          }
+        }
+      ]
+      physics Physics {
+      }
+    }
+  ]
+  name "OBS1(1)"
+}
+Robot {
+  controller "spawn_manage"
+  supervisor TRUE
+}
+DEF ROBOT3 Solid {
+  translation 0 -21.1 0
+  children [
+    Solid {
+      translation 0 0 2.8924276601970016
+      children [
+        Shape {
+          appearance Appearance {
+            material Material {
+            }
+          }
+          geometry Cylinder {
+            height 10
+            radius 0.5
+          }
+        }
+      ]
+      physics Physics {
+      }
+    }
+  ]
+  name "OBS1(2)"
+}
+DEF CF1 Crazyflie {
+  translation 0 -70 0.15
+  rotation -7.478893369224485e-06 1.1628011231016247e-05 0.9999999999044278 2.5461412721294177
+  name "CF1"
+  controller "individual"
+  controllerArgs [
+    "1"
+  ]
+  extensionSlot [
+    Receiver {
+      children [
+        Receiver {
+          name "rx"
+          channel 1
+        }
+      ]
+    }
+  ]
+}
+DEF CF2 Crazyflie {
+  translation -1 -73 0.015
+  rotation -1.1011214511512364e-05 -1.3698180873256192e-05 0.9999999998455567 2.5472445178125347
+  name "CF2"
+  controller "individual"
+  controllerArgs [
+    "2"
+  ]
+  extensionSlot [
+    Receiver {
+      children [
+        Receiver {
+          name "rx"
+          channel 1
+        }
+      ]
+    }
+  ]
+}
+DEF CF3 Crazyflie {
+  translation 1 -73 0.015
+  rotation 1.7326285871439805e-05 -4.771021068399166e-06 0.9999999998385185 2.54743488591264
+  name "CF3"
+  controller "individual"
+  controllerArgs [
+    "3"
+  ]
+  extensionSlot [
+    Receiver {
+      children [
+        Receiver {
+          name "rx"
+          channel 1
+        }
+      ]
+    }
+  ]
+}
+Crazyflie {
+  translation 0.1 -36.75 0.014980379999999996
+  name "Crazyflie(1)"
+  controller "spawn_manage"
+  supervisor TRUE
+  extensionSlot [
+    Emitter {
+      children [
+        Emitter {
+          name "tx"
+          channel 1
+        }
+      ]
+    }
+  ]
+}
+Crazyflie {
+  translation 0.2 -44.38 0.11498
+  name "supervisor"
+  controller "Hybrid_model"
+  supervisor TRUE
+  extensionSlot [
+    Receiver {
+      name "rx"
+      channel 1
+    }
+    Emitter {
+      children [
+        Emitter {
+          name "tx"
+          channel 1
+        }
+      ]
+    }
+  ]
+}
