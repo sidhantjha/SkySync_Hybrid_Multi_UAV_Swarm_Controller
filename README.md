@@ -17,6 +17,36 @@ SkySync is a decentralized multi-UAV swarm control framework that integrates thr
 The key design insight is separation of responsibilities: each algorithm handles what it does best, and a supervisory state machine delegates control authority based on swarm conditions.
 
 ---
+## Demo
+
+<!-- Row 1: Full-width GIF -->
+<p align="center">
+  <img src="hybrid_model_demo.gif" width="80%"/>
+  <br/>
+  <em>Hybrid APF-ADMM-MPC: full mission with supervisor state transitions</em>
+</p>
+
+---
+
+<!-- Row 2: Two GIFs side by side -->
+<p align="center">
+  <img src="apf_demo.gif" width="48%"/>
+  &nbsp;
+  <img src="c_admm_demo.gif" width="48%"/>
+  <br/>
+  <em>Left: APF standalone — stagnation in local minima &nbsp;&nbsp;&nbsp; Right: C-ADMM : Consistent Formation Control</em>
+</p>
+
+---
+
+<!-- Row 3: Static image full width -->
+<p align="center">
+  <img src="skysync_demo1.png" width="80%"/>
+  <br/>
+  <em>Preview of Obstacles Used for Testing</em>
+</p>
+
+---
 
 ## Results
 
@@ -65,28 +95,6 @@ CONSENSUS → LATCH → MPC_ESCAPE → UNLATCH → CONSENSUS
 - **Formation:** 3-UAV equilateral triangle, circumradius R = 0.60 m
 - **Goal:** Fixed waypoint at (0, 35) m
 - **Success criterion:** All drones enter 1.0 m arrival radius at speed < 2.0 m/s for 3.0 s
-
----
-
-## Demo
-
-<p align="center">
-  <img src="assets/hybrid_trajectory.png" width="48%"/>
-  &nbsp;
-  <img src="assets/formation_error.png" width="48%"/>
-  <br/>
-  <em>Left: Color-coded hybrid trajectory by supervisor state &nbsp;&nbsp; Right: Formation error and state timeline</em>
-</p>
-
-<p align="center">
-  <img src="assets/apf_outcomes.png" width="32%"/>
-  &nbsp;
-  <img src="assets/cadmm_formation.png" width="32%"/>
-  &nbsp;
-  <img src="assets/mpc_results.png" width="32%"/>
-  <br/>
-  <em>Left: APF trial outcomes &nbsp;&nbsp; Center: C-ADMM formation convergence &nbsp;&nbsp; Right: MPC collision and clearance results</em>
-</p>
 
 ---
 
